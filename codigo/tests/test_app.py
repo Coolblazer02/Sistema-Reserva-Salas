@@ -121,3 +121,102 @@ def test_claves_foraneas_y_tres_tablas(client):
         with pytest.raises(IntegrityError):
             db.session.commit()
         db.session.rollback()
+
+#esta parte es para probar la disponibilidad de los bloques de tiempo para un recurso específico en una fecha determinada. Se espera que todos los bloques estén disponibles y que la respuesta tenga el formato correcto.
+def test_disponibilidad_bloques_exactos(client):
+    respuesta = client.get(
+        "/api/disponibilidad?fecha=2030-04-02&recurso_id=1"
+    )
+
+    assert respuesta.status_code == 200
+
+    bloques = respuesta.json
+
+    horas_esperadas = [
+        f"{hora:02d}:00" for hora in range(8, 17)
+    ]
+
+    assert len(bloques) == 9
+    assert [b["hora"] for b in bloques] == horas_esperadas
+    assert all(b["disponible"] is True for b in bloques)
+    assert all(b["estado"] == "Disponible" for b in bloques)
+
+#esta prueba verifica que la API de disponibilidad limite correctamente las fechas de reserva a un rango permitido. Se espera que una fecha dentro del límite sea aceptada y que una fecha fuera del límite sea rechazada con un mensaje de error adecuado.
+
+def test_disponibilidad_limite_fecha(client):
+    permitida = client.get(
+        "/api/disponibilidad?fecha=2030-05-01&recurso_id=1"
+    )
+
+    rechazada = client.get(
+        "/api/disponibilidad?fecha=2030-05-02&recurso_id=1"
+    )
+
+    assert permitida.status_code == 200
+    assert len(permitida.json) == 9
+
+    assert rechazada.status_code == 400
+    assert "30 días" in rechazada.json["error"]
+
+#esta prueba verifica que después de cancelar una reserva, el bloque de tiempo correspondiente vuelva a estar disponible. Se crea una reserva, se comprueba que el bloque está ocupado, se cancela la reserva y luego se verifica que el bloque esté disponible nuevamente.
+
+def test_disponibilidad_despues_de_cancelar(client):
+    url = "/api/disponibilidad?fecha=2030-04-02&recurso_id=1"
+
+    # Crear una reserva.
+    respuesta = client.post("/api/reservas", json=reserva())
+    assert respuesta.status_code == 201
+
+    reserva_id = respuesta.json["id"]
+
+    # Comprobar que el horario está ocupado.
+    antes = client.get(url)
+    assert antes.status_code == 200
+
+    bloque = next(b for b in antes.json if b["hora"] == "09:00")
+
+    assert bloque["estado"] == "Ocupado"
+    assert bloque["disponible"] is False
+
+    # Cancelar la reserva.
+    cancelacion = client.delete(f"/api/reservas/{reserva_id}")
+    assert cancelacion.status_code == 204
+
+    # Comprobar que el horario vuelve a estar disponible.
+    despues = client.get(url)
+    assert despues.status_code == 200
+
+    bloque = next(b for b in despues.json if b["hora"] == "09:00")
+
+    assert bloque["estado"] == "Disponible"
+    assert bloque["disponible"] is True
+
+#esta prueba verifica que la disponibilidad de los recursos sea independiente entre diferentes salas. Se crea una reserva en una sala y luego se consulta la disponibilidad de ambas salas para la misma fecha, asegurándose de que la sala con la reserva esté ocupada y la otra sala permanezca disponible.
+
+def test_disponibilidad_independiente_por_sala(client):
+    # Crear una reserva en la sala 1.
+    respuesta = client.post("/api/reservas", json=reserva())
+    assert respuesta.status_code == 201
+
+    # Consultar ambas salas para la misma fecha.
+    sala1 = client.get(
+        "/api/disponibilidad?fecha=2030-04-02&recurso_id=1"
+    )
+
+    sala2 = client.get(
+        "/api/disponibilidad?fecha=2030-04-02&recurso_id=2"
+    )
+
+    assert sala1.status_code == 200
+    assert sala2.status_code == 200
+
+    bloque1 = next(b for b in sala1.json if b["hora"] == "09:00")
+    bloque2 = next(b for b in sala2.json if b["hora"] == "09:00")
+
+    # La sala 1 debe estar ocupada.
+    assert bloque1["estado"] == "Ocupado"
+    assert bloque1["disponible"] is False
+
+    # La sala 2 debe permanecer disponible.
+    assert bloque2["estado"] == "Disponible"
+    assert bloque2["disponible"] is True
