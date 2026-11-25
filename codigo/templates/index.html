@@ -49,9 +49,16 @@
       <button type="submit" id="crear-reserva" disabled>Crear reserva</button>
     </form>
   </section>
-  <section aria-labelledby="titulo-lista">
+  
+<section aria-labelledby="titulo-lista">
     <h2 id="titulo-lista" tabindex="-1">3 Consultar y cancelar</h2>
-    <p>La lista y el resumen muestran todos los recursos para la fecha del paso 2.</p>
+    <p>La lista permite filtrar las reservas por sala para la fecha del paso 2. El resumen muestra todas las salas.</p>
+
+    <label for="filtro-recurso">Filtrar por sala</label>
+    <select id="filtro-recurso">
+        <option value="">Todos</option>
+    </select>
+
     <button type="button" id="actualizar">Actualizar lista y resumen</button>
     <p id="resumen"></p>
     <ul id="por-recurso"></ul>
