@@ -9,13 +9,39 @@ function informar(texto, error = false) {
   if (error) $("error").focus();
 }
 
+// T8 - Integrante B: Manejo de errores AJAX.
 async function api(url, opciones = {}) {
   let respuesta;
-  try { respuesta = await fetch(url, opciones); }
-  catch { throw new Error("No hay conexión con Flask. Verifica el servidor e intenta de nuevo."); }
+
+  try {
+    respuesta = await fetch(url, opciones);
+  } catch {
+    throw new Error(
+      "No hay conexión con Flask. Verifica el servidor e intenta de nuevo."
+    );
+  }
+
+  // Una respuesta 204 no contiene datos.
   if (respuesta.status === 204) return null;
-  const datos = await respuesta.json();
-  if (!respuesta.ok) throw new Error(datos.error || "No se pudo completar la solicitud.");
+
+  let datos;
+
+  // Controlar respuestas JSON inválidas.
+  try {
+    datos = await respuesta.json();
+  } catch {
+    throw new Error(
+      `El servidor devolvió una respuesta inesperada (HTTP ${respuesta.status}).`
+    );
+  }
+
+  // Controlar errores HTTP enviados por Flask.
+  if (!respuesta.ok) {
+    throw new Error(
+      datos?.error || `No se pudo completar la solicitud (HTTP ${respuesta.status}).`
+    );
+  }
+
   return datos;
 }
 
@@ -143,17 +169,59 @@ $("form-persona").addEventListener("submit", async (evento) => {
   finally { boton.disabled = false; }
 });
 
+// T8 - Integrante B: Conservar los datos del formulario
+// cuando ocurre un error al crear una reserva.
 $("form-reserva").addEventListener("submit", async (evento) => {
   evento.preventDefault();
-  $("crear-reserva").disabled = true;
+
+  const boton = $("crear-reserva");
+
+  if (boton.disabled) return;
+
+  const horaSeleccionada = $("hora").value;
+  let creada = false;
+
+  boton.disabled = true;
+
   try {
-    const r = await enviar("/api/reservas", {persona_id: $("persona").value, recurso_id: $("recurso").value,
-      fecha: $("fecha").value, hora: $("hora").value, motivo: $("motivo").value});
+    const r = await enviar("/api/reservas", {
+      persona_id: $("persona").value,
+      recurso_id: $("recurso").value,
+      fecha: $("fecha").value,
+      hora: $("hora").value,
+      motivo: $("motivo").value
+    });
+
+    creada = true;
+
     informar(`Reserva ${r.id} creada. Revisa la lista del paso 3.`);
     $("motivo").value = "";
+
     await listar();
-  } catch (error) { informar(error.message, true); }
-  finally { try { await horarios(); } catch (error) { informar(error.message, true); } }
+
+  } catch (error) {
+    informar(error.message, true);
+
+  } finally {
+    try {
+      await horarios();
+
+      // Recuperar la hora si la reserva falló
+      // y el bloque todavía está disponible.
+      if (!creada) {
+        const opcion = Array.from($("hora").options).find(
+          (o) => o.value === horaSeleccionada && !o.disabled
+        );
+
+        if (opcion) {
+          $("hora").value = horaSeleccionada;
+        }
+      }
+
+    } catch (error) {
+      informar(error.message, true);
+    }
+  }
 });
 
 $("recurso").addEventListener("change", () => horarios().catch((e) => informar(e.message, true)));
