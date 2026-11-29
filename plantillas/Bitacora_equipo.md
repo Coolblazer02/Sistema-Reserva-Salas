@@ -15,7 +15,7 @@ Acuerdos de comunicación y revisión:
 | T7 | C | Pendiente | 3 | Mejoras de interfaz CSS y pruebas visuales | Pendiente de revisión final |
 | T8 | | | 3 | | |
 | T9 | | | 3 | | |
-| T10 | | | 3 | | |
+| T10 | C | Pendiente | 3 | Resumen diario y pruebas automáticas | Pendiente de revisión final |
 | T11 | | | 3 | | |
 | T12 | | | 3 | | |
 
@@ -134,3 +134,34 @@ Se añadieron tres pruebas automáticas al archivo `tests/test_app.py`:
 **Problemas pendientes:** Confirmar el diseño en pantallas pequeñas, completar la comprobación de navegación mediante teclado y solicitar revisión del líder.
 
 **Siguiente acción:** Finalizar las pruebas visuales, publicar los cambios en GitHub y continuar con la T10.
+
+
+## Registro de avances — Integrante C (T10)
+
+**Fecha:** 29 de noviembre de 2026.
+
+**Contribución:** Verificación del resumen diario y ampliación de las pruebas automáticas del sistema de reservas de salas.
+
+**Código implementado:**
+
+- `test_resumen_sin_reservas`
+- `test_resumen_por_recurso`
+- `test_resumen_fecha_invalida`
+
+**Decisión técnica:** Conservar la lógica original del resumen diario y ampliar la cobertura de pruebas automáticas.
+
+**Resultado:** 29 pruebas automáticas superadas en 0.45 segundos, sin fallos.
+
+**Comprobación en MySQL:** Dos reservas de 27 bloques diarios, equivalentes a un 7.4 % de ocupación.
+
+**Archivos modificados:**
+
+- `codigo/tests/test_app.py`
+- `plantillas/Plan_pruebas.md`
+- `plantillas/Bitacora_equipo.md`
+
+**Conexión entre capas:** Flask consulta las reservas mediante SQLAlchemy, calcula la ocupación diaria y devuelve los resultados en formato JSON para su presentación mediante JavaScript.
+
+**Problemas pendientes:** Confirmar las evidencias de las pruebas manuales, coordinar la incorporación de la cuarta sala con el integrante A y realizar la revisión final del equipo.
+
+**Siguiente acción:** Publicar la contribución en GitHub y solicitar la revisión e integración de las tareas del integrante C.
