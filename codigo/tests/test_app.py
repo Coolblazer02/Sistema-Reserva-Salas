@@ -121,3 +121,46 @@ def test_claves_foraneas_y_tres_tablas(client):
         with pytest.raises(IntegrityError):
             db.session.commit()
         db.session.rollback()
+
+
+# T6 - Integrante C: pruebas adicionales de reservas.
+
+def test_sala_inexistente(client):
+    respuesta = client.post(
+        "/api/reservas",
+        json=reserva(recurso_id=999)
+    )
+    assert respuesta.status_code == 404
+
+
+def test_conflictos_no_agregan_reservas(client):
+    assert client.post(
+        "/api/reservas", json=reserva()
+    ).status_code == 201
+
+    assert client.post(
+        "/api/reservas",
+        json=reserva(persona_id=2)
+    ).status_code == 409
+
+    assert client.post(
+        "/api/reservas",
+        json=reserva(recurso_id=2)
+    ).status_code == 409
+
+    respuesta = client.get(
+        "/api/reservas?fecha=2030-04-02"
+    )
+    assert respuesta.status_code == 200
+    assert len(respuesta.json) == 1
+
+
+def test_reservas_en_dias_diferentes(client):
+    assert client.post(
+        "/api/reservas", json=reserva()
+    ).status_code == 201
+
+    assert client.post(
+        "/api/reservas",
+        json=reserva(fecha="2030-04-03")
+    ).status_code == 201

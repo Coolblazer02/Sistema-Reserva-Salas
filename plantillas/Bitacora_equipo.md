@@ -11,7 +11,7 @@ Acuerdos de comunicación y revisión:
 | T3 | C | Pendiente | 3 | Configuración de Flask y MySQL; 23 pruebas superadas | Funcional, pendiente de revisión |
 | T4 | | | 3 | | |
 | T5 | | | 3 | | |
-| T6 | | | 3 | | |
+| T6 | C | Pendiente | 3 | Validación de reservas y tres pruebas automáticas adicionales | Funcional, pendiente de revisión |
 | T7 | | | 3 | | |
 | T8 | | | 3 | | |
 | T9 | | | 3 | | |
@@ -74,3 +74,35 @@ Prueba que diseñé o ejecuté y resultado:
 **Conexión entre capas:** Flask utiliza SQLAlchemy y PyMySQL para consultar la base de datos y devolver información en formato JSON.
 
 **Prueba ejecutada y resultado:** 23 pruebas automáticas superadas y consulta exitosa de `/api/recursos`.
+
+
+## Registro de avances — Integrante C (T6)
+
+**Fecha:** 29 de noviembre de 2026.
+
+**Terminado y comprobación que pasó:**
+- Revisión de la función `crear_reserva()` del archivo `app.py`.
+- Creación y almacenamiento de dos reservas válidas en MySQL.
+- Comprobación de conflictos de persona y sala.
+- Validación de horarios incorrectos, motivos demasiado cortos y personas inexistentes.
+- Comprobación de disponibilidad y actualización del resumen diario.
+- Verificación de dos reservas registradas y una ocupación diaria de 7.4 %.
+
+**Código implementado:**
+Se añadieron tres pruebas automáticas al archivo `tests/test_app.py`:
+
+- `test_sala_inexistente`
+- `test_conflictos_no_agregan_reservas`
+- `test_reservas_en_dias_diferentes`
+
+**Decisión técnica:** Conservar la lógica de creación de reservas del código base y ampliar su cobertura mediante pruebas adicionales.
+
+**Resultado de las pruebas:** 26 pruebas superadas en 0.52 segundos, sin fallos.
+
+**Bloqueo y mensaje observado:** Ningún fallo durante la ejecución de pytest. Los errores HTTP 400, 404 y 409 observados en las pruebas negativas verificadas fueron respuestas esperadas.
+
+**Archivos modificados:** `codigo/tests/test_app.py` y `plantillas/Bitacora_equipo.md`.
+
+**Conexión entre capas:** La interfaz envía solicitudes a Flask, que valida los datos y utiliza SQLAlchemy para almacenar las reservas en MySQL. Las restricciones de unicidad protegen contra conflictos.
+
+**Siguiente acción:** Publicar la contribución, solicitar revisión del líder y continuar con las tareas restantes.
