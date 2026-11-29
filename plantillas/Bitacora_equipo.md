@@ -12,7 +12,7 @@ Acuerdos de comunicación y revisión:
 | T4 | | | 3 | | |
 | T5 | | | 3 | | |
 | T6 | C | Pendiente | 3 | Validación de reservas y tres pruebas automáticas adicionales | Funcional, pendiente de revisión |
-| T7 | | | 3 | | |
+| T7 | C | Pendiente | 3 | Mejoras de interfaz CSS y pruebas visuales | Pendiente de revisión final |
 | T8 | | | 3 | | |
 | T9 | | | 3 | | |
 | T10 | | | 3 | | |
@@ -106,3 +106,31 @@ Se añadieron tres pruebas automáticas al archivo `tests/test_app.py`:
 **Conexión entre capas:** La interfaz envía solicitudes a Flask, que valida los datos y utiliza SQLAlchemy para almacenar las reservas en MySQL. Las restricciones de unicidad protegen contra conflictos.
 
 **Siguiente acción:** Publicar la contribución, solicitar revisión del líder y continuar con las tareas restantes.
+
+
+## Registro de avances — Integrante C (T7)
+
+**Fecha:** 29 de noviembre de 2026.
+
+**Contribución:** Mejoramiento de la interfaz visual del sistema de reservas de salas mediante CSS.
+
+**Código implementado:**
+
+- Encabezado con fondo azul oscuro.
+- Fondo general gris claro.
+- Formularios organizados en tarjetas con bordes redondeados.
+- Mejoras de espacios, botones y campos de entrada.
+- Estilos para pantallas pequeñas mediante media queries.
+- Presentación destacada del resumen diario.
+
+**Decisión técnica:** Conservar el código original y añadir 81 líneas de CSS, evitando interferir con las modificaciones de JavaScript y HTML de los demás integrantes.
+
+**Archivos modificados:** `codigo/static/styles.css` y `plantillas/Bitacora_equipo.md`.
+
+**Pruebas realizadas:** Consulta de horarios, visualización de reservas existentes y comprobación del resumen diario.
+
+**Resultado de las pruebas automáticas:** 26 pruebas superadas en 0.41 segundos, sin fallos.
+
+**Problemas pendientes:** Confirmar el diseño en pantallas pequeñas, completar la comprobación de navegación mediante teclado y solicitar revisión del líder.
+
+**Siguiente acción:** Finalizar las pruebas visuales, publicar los cambios en GitHub y continuar con la T10.
