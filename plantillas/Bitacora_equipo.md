@@ -106,9 +106,71 @@ El script SQL seleccionado para la Etapa 2 es:
 
 `codigo/sql/salas.sql`
 
+### Encuentro — T2: Modelo de datos y SQL
+
+**Fecha:** 30 de noviembre de 2026
+
+**Responsable:** Integrante A
+
+**Tarea:** T2 — Modelo de datos y SQL.
+
+**Terminado y comprobación que pasó:**
+
+1. Se estudió el funcionamiento de las bases de datos relacionales.
+2. Se identificaron las claves primarias, claves foráneas y restricciones de unicidad.
+3. Se modificó `codigo/sql/salas.sql` para incorporar la cuarta sala ficticia.
+4. Se creó la base de datos `fullstack_salas` en MySQL 8.4.
+5. Se crearon las tres tablas requeridas: `personas`, `recursos` y `reservas`.
+6. Se verificaron dos estudiantes y cuatro salas.
+7. Se comprobó que MySQL rechaza correos electrónicos duplicados.
+8. Se comprobaron las claves foráneas utilizando personas y recursos inexistentes.
+9. Se verificó que una sala no puede tener dos reservas durante la misma fecha y hora.
+10. Se verificó que una persona no puede reservar dos salas durante la misma fecha y hora.
+11. Se eliminó la reserva utilizada durante las pruebas.
+12. Se creó el usuario `fullstack_app` con permisos `SELECT`, `INSERT` y `DELETE`.
+13. Se comprobó que el usuario puede conectarse a MySQL y consultar los recursos.
+14. Se preparó el diagrama de datos con las tres tablas y sus relaciones.
+
+**Resultados de las pruebas:**
+
+| Prueba | Resultado |
+|---|---|
+| Tablas creadas | 3 |
+| Personas iniciales | 2 |
+| Recursos iniciales | 4 |
+| Reservas después de las pruebas | 0 |
+| Correo duplicado | Rechazado |
+| Persona inexistente | Rechazada |
+| Recurso inexistente | Rechazado |
+| Conflicto de sala y horario | Rechazado |
+| Conflicto de persona y horario | Rechazado |
+| Conexión con `fullstack_app` | Exitosa |
+
+**Bloqueo y mensaje observado:**
+
+Durante la ejecución inicial de `salas.sql` apareció el error `1064`, relacionado con la sintaxis de la inserción del cuarto recurso.
+
+Se corrigió la instrucción `INSERT INTO recursos` y se incorporó correctamente la Sala A104.
+
+**Cambio acordado en la distribución:**
+
+Sin cambios adicionales. El integrante A continúa siendo responsable de T2.
+
+**Archivos trabajados:**
+
+- `codigo/sql/salas.sql`
+- `codigo/sql/usuario_app.local.sql` (archivo privado, excluido de Git)
+- `documentacion/diagrama_datos.png`
+
+**Archivo y siguiente acción para retomar:**
+
+Revisar los archivos modificados, preparar el commit de T2 en `feature/lider-sql` y solicitar revisión cruzada al integrante C.
+
+La conexión desde Flask deberá comprobarse durante la integración con T3.
+
 ## Evidencia individual
 
-**Nombre:** [Nombre del integrante A]
+**Nombre:** Victor Concepcion
 
 **Código que implementé y decisión que tomé:**
 
