@@ -106,6 +106,41 @@ El script SQL seleccionado para la Etapa 2 es:
 
 `codigo/sql/salas.sql`
 
+## Evidencia individual
+
+**Nombre:** Victor Concepcion
+
+**Código que implementé y decisión que tomé:**
+
+Durante T1 no se implementó código funcional nuevo. Se preparó la documentación de requisitos, se diseñó el boceto inicial y se configuró el entorno local.
+
+Se decidió organizar la interfaz en tres secciones principales, siguiendo la guía oficial: registro de estudiantes, creación de reservas y consulta/cancelación.
+
+También se coordinó el trabajo mediante ramas independientes de GitHub.
+
+**Contribución que revisé y observación realizada:**
+
+Pendiente de registrar una revisión real de una contribución del integrante B.
+
+**Conexión que puedo explicar entre dos capas:**
+
+Flask recibe y valida los datos enviados desde la interfaz web. SQLAlchemy permite que Flask consulte o modifique los registros almacenados en MySQL.
+
+Por ejemplo, cuando se registra una persona, Flask procesa la solicitud y SQLAlchemy permite guardar la información en la tabla `personas`.
+
+**Prueba que diseñé o ejecuté y resultado:**
+
+Se comprobaron las herramientas y el entorno de desarrollo.
+
+- Python 3.14.4: disponible.
+- Dependencias Python: instaladas e importadas correctamente.
+- MySQL 8.4.13: servidor activo.
+- Acceso administrativo a MySQL: correcto.
+- Consulta `SHOW DATABASES;`: ejecutada correctamente.
+- Repositorio Git: rama personal configurada y sincronizada al momento de la comprobación.
+- Fotografías del boceto: convertidas a PNG y abiertas correctamente.
+
+
 ### Encuentro — T2: Modelo de datos y SQL
 
 **Fecha:** 30 de noviembre de 2026
@@ -168,36 +203,26 @@ Revisar los archivos modificados, preparar el commit de T2 en `feature/lider-sql
 
 La conexión desde Flask deberá comprobarse durante la integración con T3.
 
-## Evidencia individual
+### Registro de avance — 30 de noviembre de 2026
 
-**Nombre:** Victor Concepcion
+**Responsable:** Integrante A — Líder del proyecto.
 
-**Código que implementé y decisión que tomé:**
+**Tarea:** Revisión e integración de T8 (manejo de errores AJAX).
 
-Durante T1 no se implementó código funcional nuevo. Se preparó la documentación de requisitos, se diseñó el boceto inicial y se configuró el entorno local.
+**Trabajo realizado:**
 
-Se decidió organizar la interfaz en tres secciones principales, siguiendo la guía oficial: registro de estudiantes, creación de reservas y consulta/cancelación.
+- Se revisó el código desarrollado por el integrante B.
+- Se identificó un problema: el mensaje de desconexión permanecía visible después de restablecer la conexión con Flask.
+- Se implementó una corrección en `codigo/static/app.js`, dentro de la función `listar()`.
+- Se comprobó la recuperación de conexión sin recargar la página.
+- Se ejecutaron 23 pruebas automatizadas, todas aprobadas.
+- Se creó el Pull Request #5 desde `fix/t8-recuperacion-conexion` hacia `feature/integracion-ajax`.
+- Se solicitó la revisión del integrante B.
 
-También se coordinó el trabajo mediante ramas independientes de GitHub.
+**Resultado:** Corrección implementada, probada y publicada en GitHub.
 
-**Contribución que revisé y observación realizada:**
+**Estado de integración:** PR #5 abierto, pendiente de revisión y aprobación.
 
-Pendiente de registrar una revisión real de una contribución del integrante B.
+**Coordinación:** El integrante B se encuentra temporalmente ausente porque esta de viaje con la familia. Se contempla solicitar una revisión alternativa al integrante C.
 
-**Conexión que puedo explicar entre dos capas:**
-
-Flask recibe y valida los datos enviados desde la interfaz web. SQLAlchemy permite que Flask consulte o modifique los registros almacenados en MySQL.
-
-Por ejemplo, cuando se registra una persona, Flask procesa la solicitud y SQLAlchemy permite guardar la información en la tabla `personas`.
-
-**Prueba que diseñé o ejecuté y resultado:**
-
-Se comprobaron las herramientas y el entorno de desarrollo.
-
-- Python 3.14.4: disponible.
-- Dependencias Python: instaladas e importadas correctamente.
-- MySQL 8.4.13: servidor activo.
-- Acceso administrativo a MySQL: correcto.
-- Consulta `SHOW DATABASES;`: ejecutada correctamente.
-- Repositorio Git: rama personal configurada y sincronizada al momento de la comprobación.
-- Fotografías del boceto: convertidas a PNG y abiertas correctamente.
+**Siguiente paso:** Continuar con T4 y coordinar la integración de las ramas pendientes.
