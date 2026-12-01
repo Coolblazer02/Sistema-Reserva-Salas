@@ -109,7 +109,8 @@ async function listar() {
 
   if (turno !== consultaLista) return;
 
-
+// T8 - Integrante A: limpiar el error después de recuperar la conexión.
+$("error").textContent = "";
 
 
   $("resumen").textContent = `${resumen.fecha}: ${resumen.total} reservas de ${resumen.capacidad} bloques diarios (${resumen.porcentaje} %).`;
