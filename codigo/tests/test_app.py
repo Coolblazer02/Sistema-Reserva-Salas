@@ -78,6 +78,35 @@ def test_ids_inexistentes(client):
     assert client.delete("/api/reservas/999").status_code == 404
 
 
+def test_listar_personas(client):
+    respuesta = client.get("/api/personas")
+
+    assert respuesta.status_code == 200
+    assert len(respuesta.json) == 2
+    assert respuesta.json[0]["nombre"] == "Dos"
+    assert respuesta.json[1]["nombre"] == "Uno"
+
+
+def test_error_bd_personas(client, monkeypatch):
+    from sqlalchemy.exc import OperationalError
+
+    def simular_fallo(*args, **kwargs):
+        raise OperationalError(
+            "SELECT personas",
+            {},
+            Exception("Fallo simulado de conexión")
+        )
+
+    monkeypatch.setattr(db.session, "scalars", simular_fallo)
+
+    respuesta = client.get("/api/personas")
+
+    assert respuesta.status_code == 503
+    assert respuesta.json["error"] == (
+        "No se pudo acceder a la base de datos. Verifica el servicio."
+    )
+
+
 def test_personas_y_normalizacion(client):
     p = client.post("/api/personas", json={"nombre": "  Ana  ", "email": " ANA@EXAMPLE.ORG "})
     assert p.status_code == 201

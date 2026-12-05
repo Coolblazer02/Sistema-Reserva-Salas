@@ -44,6 +44,8 @@ La distribución acordada intercambia T2 y T9 respecto a la propuesta inicial de
 | T11 | B | A | 3 | Instrucciones de instalación y PowerPoint | Por verificar |
 | T12 | A | C | 3 | Guion, demostración, edición y subtítulos del video | Pendiente |
 
+
+
 ## Cierre de cada encuentro
 
 **Fecha:** 28 de noviembre de 2026
@@ -203,6 +205,8 @@ Revisar los archivos modificados, preparar el commit de T2 en `feature/lider-sql
 
 La conexión desde Flask deberá comprobarse durante la integración con T3.
 
+
+
 ### Registro de avance — 30 de noviembre de 2026
 
 **Responsable:** Integrante A — Líder del proyecto.
@@ -226,3 +230,47 @@ La conexión desde Flask deberá comprobarse durante la integración con T3.
 **Coordinación:** El integrante B se encuentra temporalmente ausente porque esta de viaje con la familia. Se contempla solicitar una revisión alternativa al integrante C.
 
 **Siguiente paso:** Continuar con T4 y coordinar la integración de las ramas pendientes.
+
+
+
+### Registro de avance — 4 de diciembre de 2026
+
+**Responsable:** Integrante A.
+
+**Tarea:** T4 — Captura de personas.
+
+**Trabajo realizado:**
+
+- Se revisaron las rutas `GET /api/personas` y `POST /api/personas` existentes en Flask.
+- Se verificaron las validaciones de nombre, correo electrónico y formato JSON.
+- Se comprobó el manejo de respuestas HTTP `200`, `201`, `400`, `409` y `503`.
+- Se añadieron dos pruebas automatizadas en `codigo/tests/test_app.py`: `test_listar_personas` y `test_error_bd_personas`.
+- Se ejecutó la suite completa de pruebas.
+
+**Resultados:**
+
+- 25 pruebas automatizadas aprobadas.
+- `git diff --check` sin errores.
+- No fue necesario modificar `codigo/app.py`.
+- Las pruebas utilizaron SQLite en memoria, sin afectar MySQL.
+
+**Archivos modificados:**
+
+- `codigo/tests/test_app.py`
+- `plantillas/Bitacora_equipo.md`
+
+**Problemas pendientes:** Realizar la comprobación final de T4 con MySQL y completar la integración del equipo.
+
+**Siguiente paso:** Verificar el funcionamiento de T4 con MySQL, registrar la evidencia y publicar los cambios en GitHub.
+
+**Pruebas adicionales con MySQL:**
+
+- Se verificó la conexión de Flask y SQLAlchemy con la base temporal `fullstack_salas_prueba`.
+- `GET /api/personas`: respuesta HTTP 200 y listado correcto de personas.
+- `POST /api/personas`: respuesta HTTP 201 y creación de una persona ficticia.
+- Se comprobó el rechazo de un correo duplicado mediante HTTP 409.
+- Se confirmó que `prueba.t4@example.org` aparece una sola vez, con ID 3.
+- Se verificó que las secuencias Unicode utilizadas para representar acentos en JSON son válidas.
+- No se modificó la base de datos principal `fullstack_salas`.
+
+**Conclusión:** T4 cumple las comprobaciones funcionales realizadas y las 25 pruebas automatizadas finalizaron satisfactoriamente.
