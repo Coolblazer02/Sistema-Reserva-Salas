@@ -165,3 +165,19 @@ Se añadieron tres pruebas automáticas al archivo `tests/test_app.py`:
 **Problemas pendientes:** Confirmar las evidencias de las pruebas manuales, coordinar la incorporación de la cuarta sala con el integrante A y realizar la revisión final del equipo.
 
 **Siguiente acción:** Publicar la contribución en GitHub y solicitar la revisión e integración de las tareas del integrante C.
+
+## Registro de integración final (5 de diciembre de 2026)
+
+**Proyecto:** Sistema de Reserva de Salas (COMP2053).  
+**Alcance:** Revisión e integración en `main` de las contribuciones de los integrantes B y C y de la corrección del integrante A. Se conservaron las ramas originales.
+
+| PR | Tarea / responsable | Cambio registrado | Resultado |
+|---|---|---|---|
+| [#1](https://github.com/Coolblazer02/Sistema-Reserva-Salas/pull/1) | T5 / B | Añadió cuatro pruebas de disponibilidad: nueve bloques por día, límite de 30 días, liberación de espacio tras cancelar e independencia entre salas. | Fusionado a `main` en `1c59b231`. |
+| [#2](https://github.com/Coolblazer02/Sistema-Reserva-Salas/pull/2) | T9 / B | Añadió el filtro por sala al listado y mantuvo el resumen diario sin ese filtro. En la integración se evitó que un fallo de carga dejara botones de cancelación de otra sala. | Integrado en `main` mediante el #6. |
+| [#3](https://github.com/Coolblazer02/Sistema-Reserva-Salas/pull/3) | T8 / B | Mejoró el manejo de errores de conexión y de respuestas HTTP o JSON inválidas. En la integración se conservan la hora y el motivo si falla la consulta de disponibilidad; la hora debe verificarse antes de reintentar. También se evita el envío duplicado mientras se guarda. | Sus commits están en `main` por el #6. El PR sigue abierto porque apunta a la rama del #2. |
+| [#4](https://github.com/Coolblazer02/Sistema-Reserva-Salas/pull/4) | T3, T6, T7 y T10 / C | Documentó la configuración local de Flask, MySQL y SQLAlchemy; añadió seis pruebas de reservas y del resumen diario, mejoras de CSS adaptable y actualizaciones a la bitácora y el plan de pruebas. Se resolvió el conflicto en `test_app.py` conservando las pruebas del #1 y del #4. | Integrado en `main` mediante el #6. |
+| [#5](https://github.com/Coolblazer02/Sistema-Reserva-Salas/pull/5) | T8 / A | Añadió una corrección para limpiar el aviso al recuperar la conexión. En la integración se separó el estado del listado de los errores del formulario, para no borrar una validación aún pendiente. | Sus commits están en `main` por el #6. El PR sigue abierto porque apunta a la rama del #3. |
+| [#6](https://github.com/Coolblazer02/Sistema-Reserva-Salas/pull/6) | Integración | Reunió los cambios de los PR #2 al #5 y aplicó las correcciones de revisión sin modificar las ramas de origen. | Fusionado a `main` en `d18a16f2`. |
+
+**Comprobaciones:** Pasaron **33 pruebas de pytest con SQLite** (23 originales, cuatro del #1 y seis del #4). Se comprobaron filtro, cancelación, resumen, respuestas atrasadas, recuperación de errores y prevención de envíos duplicados con JavaScript en un DOM simulado y Flask en ejecución. Esta revisión de integración no ejecutó MySQL ni Safari; las evidencias manuales anteriores se conservan en las entradas del equipo.
