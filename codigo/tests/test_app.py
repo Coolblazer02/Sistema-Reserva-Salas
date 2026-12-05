@@ -220,3 +220,101 @@ def test_disponibilidad_independiente_por_sala(client):
     # La sala 2 debe permanecer disponible.
     assert bloque2["estado"] == "Disponible"
     assert bloque2["disponible"] is True
+
+
+# T6 - Integrante C: pruebas adicionales de reservas.
+
+def test_sala_inexistente(client):
+    respuesta = client.post(
+        "/api/reservas",
+        json=reserva(recurso_id=999)
+    )
+    assert respuesta.status_code == 404
+
+
+def test_conflictos_no_agregan_reservas(client):
+    assert client.post(
+        "/api/reservas", json=reserva()
+    ).status_code == 201
+
+    assert client.post(
+        "/api/reservas",
+        json=reserva(persona_id=2)
+    ).status_code == 409
+
+    assert client.post(
+        "/api/reservas",
+        json=reserva(recurso_id=2)
+    ).status_code == 409
+
+    respuesta = client.get(
+        "/api/reservas?fecha=2030-04-02"
+    )
+    assert respuesta.status_code == 200
+    assert len(respuesta.json) == 1
+
+
+def test_reservas_en_dias_diferentes(client):
+    assert client.post(
+        "/api/reservas", json=reserva()
+    ).status_code == 201
+
+    assert client.post(
+        "/api/reservas",
+        json=reserva(fecha="2030-04-03")
+    ).status_code == 201
+
+
+    # T10 - Integrante C: pruebas del resumen diario.
+
+def test_resumen_sin_reservas(client):
+    respuesta = client.get(
+        "/api/resumen?fecha=2030-04-02"
+    )
+    assert respuesta.status_code == 200
+
+    resumen = respuesta.json
+    assert resumen["total"] == 0
+    assert resumen["capacidad"] == 18
+    assert resumen["porcentaje"] == 0
+    assert all(
+        fila["reservas"] == 0
+        for fila in resumen["por_recurso"]
+    )
+
+
+def test_resumen_por_recurso(client):
+    assert client.post(
+        "/api/reservas", json=reserva()
+    ).status_code == 201
+
+    assert client.post(
+        "/api/reservas",
+        json=reserva(persona_id=2, recurso_id=2)
+    ).status_code == 201
+
+    respuesta = client.get(
+        "/api/resumen?fecha=2030-04-02"
+    )
+    assert respuesta.status_code == 200
+
+    resumen = respuesta.json
+    assert resumen["total"] == 2
+    assert resumen["capacidad"] == 18
+    assert resumen["porcentaje"] == 11.1
+
+    conteos = {
+        fila["recurso"]: fila["reservas"]
+        for fila in resumen["por_recurso"]
+    }
+    assert conteos == {"Recurso A": 1, "Recurso B": 1}
+
+
+def test_resumen_fecha_invalida(client):
+    respuesta = client.get(
+        "/api/resumen?fecha=incorrecta"
+    )
+    assert respuesta.status_code == 400
+
+    respuesta = client.get("/api/resumen")
+    assert respuesta.status_code == 400
