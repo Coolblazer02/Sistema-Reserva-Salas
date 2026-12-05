@@ -41,4 +41,5 @@ INSERT INTO personas (nombre, email) VALUES
 INSERT INTO recursos (nombre, categoria) VALUES
   ('Sala A101', 'Estudio individual'),
   ('Sala A102', 'Trabajo colaborativo'),
-  ('Sala A103', 'Trabajo colaborativo');
+  ('Sala A103', 'Trabajo colaborativo'),
+  ('Sala A104', 'Estudio en grupo');
