@@ -274,3 +274,6 @@ La conexión desde Flask deberá comprobarse durante la integración con T3.
 - No se modificó la base de datos principal `fullstack_salas`.
 
 **Conclusión:** T4 cumple las comprobaciones funcionales realizadas y las 25 pruebas automatizadas finalizaron satisfactoriamente.
+
+
+**Revisión cruzada del PR #8 (5 de diciembre de 2026):** El integrante C, a quien correspondía revisar el aporte del líder, no estuvo disponible. Tampoco fue posible coordinar una revisión alternativa con el integrante B antes de la entrega. El PR no cuenta con aprobación de otro integrante. Como evidencia técnica, pasaron 35 pruebas con SQLite y se verificó el SQL en una base nueva de MariaDB: se crearon las cuatro salas, se rechazó una reserva duplicada y se pudo cancelar una reserva en A104. Estas comprobaciones no sustituyen la revisión cruzada solicitada en la guía.
